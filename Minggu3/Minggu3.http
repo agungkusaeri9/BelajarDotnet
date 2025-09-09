@@ -1,0 +1,6 @@
+@Minggu3_HostAddress = http://localhost:5230
+
+GET {{Minggu3_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

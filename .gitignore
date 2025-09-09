@@ -1,0 +1,52 @@
+# Build results
+bin/
+obj/
+out/
+artifacts/
+
+# VS Code / Rider / Visual Studio
+.vs/
+.vscode/
+.idea/
+
+# User-specific files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# NuGet packages
+*.nupkg
+*.snupkg
+**/packages/*
+!**/packages/build/
+*.nuspec
+
+# Dotnet CLI
+project.lock.json
+project.fragment.lock.json
+
+# Test results
+TestResult*/
+*.coverage
+*.coveragexml
+
+# Entity Framework migrations (opsional kalau generate otomatis)
+[Mm]igrations/
+
+# Publish profiles
+*.pubxml
+*.publishsettings
+*.pubxml.user
+
+# Sensitive configs (biar aman)
+appsettings.Development.json
+appsettings.Local.json
+*.secret.json
+
+# OS generated files
+.DS_Store
+Thumbs.db
