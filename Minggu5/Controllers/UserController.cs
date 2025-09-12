@@ -1,4 +1,5 @@
 ﻿using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.Mvc;
 using Minggu5.Validators.User;
 using Serilog;
@@ -21,6 +22,9 @@ namespace Minggu5.Controllers
         {
             try
             {
+                // sengaja bikin error runtime
+                //throw new Exception("Simulasi error saat create user");
+
                 var result = new
                 {
                     Name = request.Name,
@@ -28,13 +32,14 @@ namespace Minggu5.Controllers
                     Email = request.Email,
                 };
 
-                _logger.LogWarning("Create user: {Result}", result);
-                //_logger.LogInformation("Create user:", result);
+                _logger.LogInformation("✅ User created successfully: {UserId}", 123);
 
                 return Ok(result);
-            }catch (Exception ex)
+            }
+            catch (Exception ex)
             {
-                return BadRequest(ex.Message);
+                _logger.LogError("Error : {Ex}", ex.Message);
+                return BadRequest(new { Status = false, Message = ex.Message });
             }
         }
 
